@@ -7,7 +7,7 @@ window.PLANTILLES = {
   equips: {
     "primer": {
       revisat: true, // llista de fitxes de la FFIB revisada pel club (16/12/2026); dorsals de les actes FFIB (18/12/2026)
-      jugadors: ["1 Angel Sánchez","3 Jaume Ferrer","4 Marc Puigròs","5 Domingo Blesa","6 Francesc Bennassar","7 Julià Ferriol","8 Javier Mestre","9 Marc Esteve","10 Juan José Romero","11 Josep Jaume Bonnín","12 Matias Ramis","13 Pep Oliver","14 Toni Torres","15 Joan Coll","17 Pedro González","18 Bernat Cantallops","19 Mateu Serra","20 Joan Francesc Vaquer","21 Bruno Romero","22 Yeison Salazar","23 Íker Silva","24 Josep Gili"],
+      jugadors: ["1 Angel Sánchez","3 Jaume Ferrer","4 Marc Puigròs","5 Domingo Blesa","6 Francesc Bennassar","7 Julià Ferriol","8 Javier Mestre","9 Marc Esteve","10 Juan José Romero","11 Josep Jaume Bonnín","12 Matias Ramis","13 Pep Oliver","14 Toni Torres","15 Joan Coll","17 Pedro González","18 Bernat Cantallops","19 Mateu Serra","20 Joan Francesc Vaquer","21 Bruno Romero","22 Yeison Salazar","23 Íker Silva","24 Josep Gili","26 Saad Lakhal","28 Alejandro Fernández de Heredia"],
       tecnics: [["Amador Gacías","Entrenador"],["Josep Joan Arrom","Segon entrenador"],["Mikel Oroz","Preparador físic"],["Damià Perelló","Ajudant"],["Giuseppe Ghiani","Fisioterapeuta"],["Miquel Parets","Delegat"],["Jaume B. Ferrer","Delegat"]]
     },
     "femeni": {
