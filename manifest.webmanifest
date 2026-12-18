@@ -1,0 +1,21 @@
+{
+  "name": "CE Sineu · Web oficial",
+  "short_name": "CE Sineu",
+  "description": "Partits, resultats, classificacions i actualitat del Club Esportiu Sineu.",
+  "lang": "ca",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d0d0d",
+  "icons": [
+    { "src": "img/app/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/icona-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Partits", "url": "./#/partits", "icons": [{ "src": "img/app/icona-192.png", "sizes": "192x192" }] },
+    { "name": "Actualitat", "url": "./#/actualitat", "icons": [{ "src": "img/app/icona-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -7,6 +7,13 @@
 <meta name="claude:search" content="Web oficial del CE Sineu: pròxim partit, calendari i resultats de tots els equips, notícies, club i botiga.">
 <meta name="description" content="Club Esportiu Sineu. Partits, equips, actualitat i club.">
 <meta name="theme-color" content="#0d0d0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/app/favicon-48.png">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CE Sineu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
@@ -405,6 +412,7 @@ body{background:#fff}
 .cp-on{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 14px 2px;text-align:center;font-weight:600;color:#ddd}
 .cp-acc{position:relative;z-index:1;display:flex;gap:10px;padding:16px;flex-wrap:wrap}
 .cp-acc .boto{flex:1 1 140px}
+.pas-app{background:#fff;border:1px solid var(--linia);border-radius:var(--r);padding:18px 20px}.pas-app h3{font-family:var(--cond);font-size:22px;text-transform:uppercase;margin:0 0 8px}.pas-app ol{margin:0;padding-left:20px;line-height:1.6}
 .boto.blanc-buit{background:transparent;border:2px solid #fff;color:#fff}
 @media(min-width:900px){.cp-eq b{font-size:30px}.esc.gran{width:96px;height:96px}.cp-hora{font-size:80px}.fitxa{max-width:640px}}
 /* classificació */
@@ -1052,6 +1060,18 @@ function pQuotes(){
   <div class="wrap seccio">${blocQuotes()}
     <p class="mut" style="margin-top:14px">La gestió de quotes es fa amb Cluber. S'obrirà en una pestanya nova.</p></div>`;
 }
+function pApp(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const inst=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;
+  return `${capPagina("Al teu mòbil","L'app del Sineu","Instal·la la web com una app, amb l'escut a la pantalla d'inici.")}
+  <div class="wrap seccio" style="display:grid;gap:16px;max-width:760px">
+    ${inst?`<div class="botiga"><div><h3>Ja la tens instal·lada</h3><p>Estàs fent servir l'app del CE Sineu.</p></div></div>`:`
+    <div class="botiga"><div><h3>Instal·la l'app</h3><p>Sense botigues d'apps i sense ocupar quasi espai. S'actualitza tota sola.</p></div>
+      <button class="boto blanc" id="instalaApp" ${ios?"hidden":""}>Instal·la ›</button></div>`}
+    <div class="pas-app"><h3>iPhone (Safari)</h3><ol><li>Obre aquesta web amb <b>Safari</b>.</li><li>Toca el botó <b>Compartir</b> (el quadrat amb la fletxa cap amunt).</li><li>Tria <b>Afegir a la pantalla d'inici</b> i toca <b>Afegir</b>.</li></ol></div>
+    <div class="pas-app"><h3>Android (Chrome)</h3><ol><li>Toca <b>Instal·la</b> aquí dalt.</li><li>Si no surt, obre el menú de Chrome (⋮) i tria <b>Instal·la l'aplicació</b> o <b>Afegeix a la pantalla d'inici</b>.</li></ol></div>
+  </div>`;
+}
 function pBotiga(){
   return `${capPagina("Roba oficial","Botiga","Vesteix els colors del Sineu.")}
   <div class="wrap seccio">${blocBotiga()}
@@ -1128,7 +1148,7 @@ function pintaPeu(){
     <div><div class="marca" style="margin-bottom:10px"><span class="escut" data-escut></span><span class="nom" style="color:#fff">Sineu<small>Club Esportiu</small></span></div>
       <p>Son Magí · ${esc(c.camp.poble)}</p><p><a href="${c.camp.mapa}" target="_blank" rel="noopener">Com arribar-hi</a></p>${xarxes()}</div>
     <div><h4>Futbol</h4><ul><li><a href="#/partits">Partits</a></li><li><a href="#/equips">Equips</a></li><li><a href="#/equip/primer">Primer equip</a></li><li><a href="#/equip/femeni">Femení</a></li><li><a href="#/galeria">Presentació</a></li></ul></div>
-    <div><h4>Club</h4><ul><li><a href="#/club">El club</a></li><li><a href="#/historia">Història</a></li><li><a href="#/son-magi">Son Magí</a></li><li><a href="#/patrocinadors">Patrocinadors</a></li><li><a href="#/botiga">Botiga</a></li><li><a href="#/quotes">Quotes i pagaments</a></li></ul></div>
+    <div><h4>Club</h4><ul><li><a href="#/club">El club</a></li><li><a href="#/historia">Història</a></li><li><a href="#/son-magi">Son Magí</a></li><li><a href="#/patrocinadors">Patrocinadors</a></li><li><a href="#/botiga">Botiga</a></li><li><a href="#/quotes">Quotes i pagaments</a></li><li><a href="#/app">Instal·la l'app</a></li></ul></div>
     <div><h4>Contacte</h4><ul><li><a href="#/contacte">Tots els canals</a></li><li><a href="#/actualitat">Actualitat</a></li></ul></div>
   </div><p style="margin-top:24px;font-size:13px;color:#888">© ${new Date().getFullYear()} Club Esportiu Sineu · Partits, resultats i classificacions: Federació de Futbol de les Illes Balears</p></div>`;
   $("#peu").querySelectorAll("[data-escut]").forEach(escut);
@@ -1141,13 +1161,14 @@ function ruta(){
   const s=path.split("/").filter(Boolean);
   const P = { partits:()=>pPartits(q), partit:()=>pPartit(s[1]), equips:pEquips, equip:()=>pEquip(s[1]), galeria:pGaleria,
     actualitat:()=>s[1]?pNoticia(s[1]):pActualitat(q), club:pClub, historia:pHistoria, "son-magi":pSonMagi, patrocinadors:pPatrocinadors,
-    botiga:pBotiga, quotes:pQuotes, contacte:pContacte, editor:pEditor };
+    botiga:pBotiga, quotes:pQuotes, app:pApp, contacte:pContacte, editor:pEditor };
   const app=$("#app"); app.innerHTML = s[0]===undefined ? pPortada() : (P[s[0]]||p404)();
   app.querySelectorAll("[data-escut]").forEach(escut);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ location.hash=b.dataset.go; });
   const cp=$("#comparteix"); if(cp) cp.onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:cp.dataset.t,url:cp.dataset.url}); }catch(e){} } else copia(cp.dataset.url); };
   const cb=$("#copia"); if(cb) cb.onclick=()=>copia(cb.dataset.url);
   const ma=$("#mesArxiu"); if(ma) ma.onclick=()=>{ document.querySelectorAll(".mes-arxiu").forEach(f=>f.hidden=false); ma.remove(); };
+  const ia=$("#instalaApp"); if(ia) ia.onclick=async()=>{ if(window._promptApp){ window._promptApp.prompt(); try{ await window._promptApp.userChoice; }catch(e){} window._promptApp=null; } else toast("Obre el menú del navegador i tria Instal·la l'aplicació"); };
   lligaEditor();
   document.querySelectorAll(".nav a").forEach(a=>{ const t=a.getAttribute("href").slice(2); if(t ? (path==="/"+t || path.startsWith("/"+t.replace(/s$/,""))) : path==="/") a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(!(path.startsWith("/partits") && qs)) window.scrollTo(0,0);
@@ -1159,6 +1180,12 @@ let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.
 pintaMenus(); pintaPeu();
 window.addEventListener("hashchange",ruta); ruta();
 })();
+</script>
+<script>
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); window._promptApp = e; });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
 </script>
 </body>
 </html>
