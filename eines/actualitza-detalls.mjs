@@ -120,7 +120,10 @@ async function baixaEscuts(partits, detalls) {
     const e = detalls[p.id]?.escuts; if (!e) continue;
     [p.local, p.visitant].forEach((n, i) => { if (e[i] && !mapa[clauClub(n)]) mapa[clauClub(n)] = e[i]; });
   }
-  const sortida = {};
+  // Es conserven els escuts que ja hi havia (també els que afegeix actualitza-classificacions.mjs).
+  let sortida = {};
+  try { const { readFile } = await import("node:fs/promises"); const t = await readFile(join(ARREL, "dades", "escuts.js"), "utf8");
+    sortida = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch {}
   for (const [club, url] of Object.entries(mapa)) {
     const ext = (/\.(png|jpe?g|gif|webp)$/i.exec(url)?.[1] || "jpg").toLowerCase();
     const fitxer = createHash("sha1").update(url).digest("hex").slice(0, 12) + "." + ext;
@@ -132,7 +135,7 @@ async function baixaEscuts(partits, detalls) {
     }
     sortida[club] = "img/escuts/" + fitxer;
   }
-  await wf(join(ARREL, "dades", "escuts.js"), "// Fitxer generat per eines/actualitza-detalls.mjs. Escuts dels clubs, segons les actes de la FFIB.\nwindow.ESCUTS = " + JSON.stringify(sortida, null, 0).replace(/,"/g, ',\n"') + ";\n");
+  await wf(join(ARREL, "dades", "escuts.js"), "// Fitxer generat per eines/actualitza-detalls.mjs i actualitza-classificacions.mjs. Escuts dels clubs (FFIB).\nwindow.ESCUTS = " + JSON.stringify(sortida, null, 0).replace(/,"/g, ',\n"') + ";\n");
   console.log(`Escuts: ${Object.keys(sortida).length} clubs`);
 }
 

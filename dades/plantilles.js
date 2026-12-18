@@ -6,9 +6,9 @@ window.PLANTILLES = {
   font: "Presentació dels equips, 30 d'octubre de 2026",
   equips: {
     "primer": {
-      revisat: true, // llista de fitxes de la FFIB revisada pel club (16/12/2026)
-      jugadors: ["Francesc Bennassar","Domingo Blesa","Josep Jaume Bonnín","Bernat Cantallops","Joan Coll","Marc Esteve","Jaume Ferrer","Julià Ferriol","Josep Gili","Pedro González","Javier Mestre","Pep Oliver","Marc Puigròs","Matias Ramis","Bruno Romero","Juan José Romero","Yeison Salazar","Angel Sánchez","Mateu Serra","Íker Silva","Toni Torres","Joan Francesc Vaquer"],
-      tecnics: [["Amador Gacías","Entrenador"],["Josep Joan Arrom","Segon entrenador"],["Mikel Oroz","Preparador físic"],["Damià Perelló","Ajudant"],["Giuseppe Ghiani","Fisioterapeuta"],["Miquel Parets","Delegat"],["Jaume Ferrer","Delegat"]]
+      revisat: true, // llista de fitxes de la FFIB revisada pel club (16/12/2026); dorsals de les actes FFIB (18/12/2026)
+      jugadors: ["1 Angel Sánchez","3 Jaume Ferrer","4 Marc Puigròs","5 Domingo Blesa","6 Francesc Bennassar","7 Julià Ferriol","8 Javier Mestre","9 Marc Esteve","10 Juan José Romero","11 Josep Jaume Bonnín","12 Matias Ramis","13 Pep Oliver","14 Toni Torres","15 Joan Coll","17 Pedro González","18 Bernat Cantallops","19 Mateu Serra","20 Joan Francesc Vaquer","21 Bruno Romero","22 Yeison Salazar","23 Íker Silva","24 Josep Gili"],
+      tecnics: [["Amador Gacías","Entrenador"],["Josep Joan Arrom","Segon entrenador"],["Mikel Oroz","Preparador físic"],["Damià Perelló","Ajudant"],["Giuseppe Ghiani","Fisioterapeuta"],["Miquel Parets","Delegat"],["Jaume B. Ferrer","Delegat"]]
     },
     "femeni": {
       revisat: true, // fitxes FFIB; dorsals segons les actes (16/12/2026). Ayla i Marina Tocho també juguen al filial.
@@ -21,7 +21,7 @@ window.PLANTILLES = {
     },
     "femeni-filial": {
       jugadors: ["1 Marina Frau","2 Llúcia Nadal","3 Àngela Llabrés","4 Marina Tocho","5 Joana Mestre","6 Neus Diana","7 Maria Àngels Real","8 Ayla Walker","9 Agnès Munar","10 Dámaris Cuartero","11 Aina Gelabert","12 Marina Ruz","13 Kiowa Bermejo","14 Esperança Ques","15 Mireia Ximelis","16 Barbara Loyza","17 Mariona Mateu","18 Clàudia Riu","19 Joana Maria Mas","20 Maria Magdalena Ensenyat","21 Catalina Barceló","22 Cati Perelló","23 Joana Maria Bergues"],
-      tecnics: [["Joan Ramon","Cos tècnic"],["Joana Vives","Cos tècnic"],["Mar Nadal","Cos tècnic"],["Maria Fernández","Cos tècnic"],["Jaume Rigo","Cos tècnic"]]
+      tecnics: [["Jaume B. Ferrer","Entrenador"],["Joan Ramon","Cos tècnic"],["Joana Vives","Cos tècnic"],["Mar Nadal","Cos tècnic"],["Maria Fernández","Cos tècnic"],["Jaume Rigo","Cos tècnic"]]
     },
     "juvenil": {
       jugadors: ["1 Pere Ramos","3 Vicente","4 Marc Ramos","5 Toni Moragues","6 Jaume Jaume","7 Damià Comas","8 Miquel Socias","9 Joan Sabina","10 Nico","11 Camilo","13 Ali","14 Biel Genestra","15 Pau Saenz","16 David","17 Maimai","18 Josep Sastre","19 Jorge","20 Josep Crespí","21 Pere Llabrés","22 Titi","23 Johan","24 Miquel Horrach"],
