@@ -53,7 +53,7 @@ window.PLANTILLES = {
     },
     "benjami-2": {
       jugadors: ["Pere Joan","Jaume Barceló","Nael","Roc","Amine","Jan","Charaf","Anas","Jordi","Joan","Mati","Biel","Biel Francesc"],
-      tecnics: [["Joan Miquel Santandreu","Entrenador"],["Jaume Bauzà","Entrenador"]]
+      tecnics: [["Josep Miquel Santandreu","Entrenador"],["Jaume Bauzà","Entrenador"]]
     },
     "benjami-1": {
       jugadors: ["Lluís Ferrer","Carmen Ferrer","Martina","Noel Puig","Lerroy","Jon","Gerard Ramos","Bruno Díaz","Àngel Carbonell","Jim Gunter","Soufian","Hugo","Júlia","Emma","Lorenzo"],
