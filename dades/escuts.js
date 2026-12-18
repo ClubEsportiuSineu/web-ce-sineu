@@ -1,4 +1,4 @@
-// Fitxer generat per eines/actualitza-detalls.mjs i actualitza-classificacions.mjs. Escuts dels clubs (FFIB).
+// Fitxer generat per eines/actualitza-detalls.mjs. Escuts dels clubs, segons les actes de la FFIB.
 window.ESCUTS = {"LLOSETENSE":"img/escuts/97deded47bba.jpg",
 "SINEU":"img/escuts/18d1393edea0.jpg",
 "PE SANT JORDI":"img/escuts/83da18d6b602.jpg",
@@ -80,18 +80,4 @@ window.ESCUTS = {"LLOSETENSE":"img/escuts/97deded47bba.jpg",
 "SON SARDINA RECREATIU":"img/escuts/31b752981438.png",
 "ATº BALEARES":"img/escuts/cea681be9c82.jpg",
 "CONSTANCIA":"img/escuts/07aaea6579ac.png",
-"AT. MANACOR DEL M.":"img/escuts/26dc0121bd76.png",
-"PORRERES":"img/escuts/32c8358965bb.png",
-"CE MERCADAL":"img/escuts/a9b9d1dd779f.png",
-"PATRONATO":"img/escuts/59102042b0fc.png",
-"CD MENORCA":"img/escuts/e5716e812014.jpg",
-"SAN ROQUE":"img/escuts/8b280ebdcc2f.jpg",
-"ES JONQUET PENYA ARRABAL":"img/escuts/35b181d72ef7.png",
-"CAMPOS":"img/escuts/5788b2faf01a.jpg",
-"ATLETIC ALARO DEL A.":"img/escuts/deba3cc9697c.jpg",
-"ATHLETIC HUIALFAS":"img/escuts/9c81f192c3c3.jpg",
-"CARDASSAR ATLETIC DEL C.":"img/escuts/ea670a0dc615.png",
-"SERVERENSE":"img/escuts/198b5c103dcb.png",
-"PLA DE SANT JORDI":"img/escuts/8ab1ab22a9f3.jpg",
-"ATº MONTAURA DEL M.":"img/escuts/a5f582295680.png",
-"FELANITX":"img/escuts/54eafd7211e2.jpeg"};
+"AT. MANACOR DEL M.":"img/escuts/26dc0121bd76.png"};
