@@ -1,0 +1,61 @@
+# Actualitza la web amb les dades de la FFIB i la publica a GitHub Pages.
+# - Dissabtes i diumenges: cada hora.  - Entre setmana: un cop al dia (vespre).
+# - També es publica cada vegada que es puja un canvi a «main».
+# Tot funciona amb els scripts de la carpeta eines/, sense cap servei extern.
+name: Web CE Sineu
+on:
+  schedule:
+    - cron: "7 * * * 0,6"     # dissabte i diumenge, cada hora (hora UTC)
+    - cron: "7 20 * * 1-5"    # dilluns a divendres, 21.07 a Mallorca (hivern)
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: web
+  cancel-in-progress: false
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Dades de la FFIB
+        if: github.event_name != 'push'
+        run: |
+          resultats() { node -e "global.window={};require('./dades/partits-ffib.js');console.log(JSON.stringify(window.PARTITS_FFIB.partits))" | sha1sum; }
+          abans=$(resultats)
+          node eines/actualitza-partits.mjs || { sleep 60; node eines/actualitza-partits.mjs; }
+          despres=$(resultats)
+          # Actes i classificacions només quan hi ha canvis en partits o resultats
+          # (i sempre el primer cop del dia, per si la FFIB ha corregit alguna cosa).
+          if [ "$abans" != "$despres" ] || [ "$(date -u +%H)" = "20" ]; then
+            node eines/actualitza-detalls.mjs || echo "Actes: error, es tornarà a provar"
+            node eines/actualitza-classificacions.mjs || echo "Classificacions: error, es tornarà a provar"
+          fi
+          git config user.name "web-ce-sineu"
+          git config user.email "web-ce-sineu@users.noreply.github.com"
+          git add dades img/escuts
+          if [ "$abans" != "$despres" ] || ! git diff --cached --quiet -- dades/classificacions-ffib.js dades/detalls-ffib.js img/escuts; then
+            git commit -m "Dades FFIB $(date -u +'%F %H:%M')" && git push
+          else
+            echo "Sense canvis a la FFIB"; git reset -q
+            echo "SENSE_CANVIS=1" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: env.SENSE_CANVIS != '1'
+      - uses: actions/upload-pages-artifact@v3
+        if: env.SENSE_CANVIS != '1'
+        with: { path: . }
+      - id: deploy
+        if: env.SENSE_CANVIS != '1'
+        uses: actions/deploy-pages@v4
