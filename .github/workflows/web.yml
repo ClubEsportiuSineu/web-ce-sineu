@@ -1,12 +1,11 @@
 # Actualitza la web amb les dades de la FFIB i la publica a GitHub Pages.
-# - Dissabtes i diumenges: cada hora.  - Entre setmana: un cop al dia (vespre).
+# - Cada mitja hora, tots els dies (actes i classificacions quan hi ha canvis i cada vespre).
 # - També es publica cada vegada que es puja un canvi a «main».
 # Tot funciona amb els scripts de la carpeta eines/, sense cap servei extern.
 name: Web CE Sineu
 on:
   schedule:
-    - cron: "7 * * * 0,6"     # dissabte i diumenge, cada hora (hora UTC)
-    - cron: "7 20 * * 1-5"    # dilluns a divendres, 21.07 a Mallorca (hivern)
+    - cron: "7,37 * * * *"    # cada mitja hora (hora UTC)
   push:
     branches: [main]
   workflow_dispatch: {}
