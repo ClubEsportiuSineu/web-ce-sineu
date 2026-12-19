@@ -66,6 +66,18 @@ window.DADES = {
   // ------------------------------------------------------------ ACTUALITAT
   // tipus: "Crònica" | "Comunicat" | "Activitat" | "Afició"
   noticies: [
+    { slug:"dia-historic-menorca", tipus:"Afició", data:"2026-12-19",
+      titular:"Un dia històric: els dos primers equips, a Menorca",
+      entradeta:"El femení i el primer equip masculí juguen avui a Menorca. Viatgen junts en el mateix avió i amb molta afició darrere.",
+      foto:"img/cartells/menorca-19-desembre-2026.jpg", cartell:"img/cartells/menorca-19-desembre-2026.jpg",
+      cos:[
+        "Avui, dissabte 19 de desembre, vivim un dia històric. Els dos primers equips del club juguen a Menorca el mateix dia, i ho fan junts: el femení i el primer equip masculí viatgen en el mateix avió.",
+        "I no hi van tots sols. Molta afició del Sineu ha fet la travessia per acompanyar-los i animar-los a les dues grades.",
+        "11.30 h · Femení Autonòmica · CD Menorca – CE Sineu, a l'Estadi Maonès de Maó.",
+        "15.30 h · Tercera Federació · CE Mercadal – CE Sineu, al Camp Municipal Sant Martí d'es Mercadal.",
+        "A es Mercadal hi haurà «porteria solidària», on podreu col·laborar amb alguna donació. I just després del partit, un poc de «tardeo».",
+        "Visca el Sineu!"
+      ] },
     { slug:"memorial-bernat-brunet-2026", tipus:"Activitat", data:"2026-12-16",
       titular:"El VI Memorial Bernat Brunet, dia 24 a Son Magí",
       entradeta:"La base del CE Sineu torna a homenatjar Bernat Brunet amb un matí de futbol la vigília de Nadal.",
