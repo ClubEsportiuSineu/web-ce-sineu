@@ -27,6 +27,7 @@ window.DADES = {
       { nom: "X", url: "https://x.com/ce_sineu", usuari: "@ce_sineu" }
     ],
     botiga: "https://clubesportiusineu.revolution-sport.club/",
+    patrocinadorsAmagats: true, // true = s'amaguen els logos i surt «Aquí sortiran els patrocinadors del CE Sineu»; false = es mostren
     quotes: "https://app.cluber.es/clubs/6807c6b1e095d751176798/players/join", // quotes i pagaments (Cluber)
     ffib: "https://www.ffib.es/Fed/NPcd/NFG_CmpJornada?cod_primaria=1000110"
   },

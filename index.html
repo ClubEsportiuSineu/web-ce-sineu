@@ -355,6 +355,7 @@ body{background:#fff}
 .patros.petits{margin-top:12px;grid-template-columns:repeat(4,1fr);gap:6px}.patros.petits .patro{padding:5px;border-radius:7px}.patros.petits .patro img{max-height:92%;max-width:96%}@media(min-width:700px){.patros.petits{grid-template-columns:repeat(6,1fr)}}@media(min-width:1000px){.patros.petits{grid-template-columns:repeat(10,1fr)}}
 .patros .patro.tile{padding:0;overflow:hidden;aspect-ratio:3/2}.patros .patro.tile img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
 .patros-band{background:#f3f2f0}
+.patros-buit{background:#fff;border:2px dashed var(--linia);border-radius:var(--r);padding:34px 20px;text-align:center;font-family:var(--cond);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.4px;color:var(--suau)}
 .arxiu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 @media(min-width:700px){.arxiu{grid-template-columns:repeat(6,1fr)}}
 .arxiu figure{margin:0;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#ddd}
@@ -771,6 +772,7 @@ function tarjaNoticia(n, mida){
 }
 // Tres nivells: principal:true (logo gran), sense marca (logo a la graella) i colaborador:true (llista de noms).
 function patrocinadors(opts={}){
+  if(D.club.patrocinadorsAmagats) return `<div class="patros-buit">Aquí sortiran els patrocinadors del CE Sineu</div>`;
   const una = s => { const inner = s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.nom)}" loading="lazy">`:`${esc(s.nom)}`;
     const t = !s.principal && /\/norm\//.test(s.logo||"") ? " tile" : "";
     return s.url?`<a class="patro${t}" href="${esc(s.url)}" rel="noopener" target="_blank">${inner}</a>`:`<div class="patro${t}">${inner}</div>`; };
