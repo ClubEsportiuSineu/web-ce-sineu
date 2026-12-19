@@ -39,6 +39,9 @@ jobs:
           if [ "$abans" != "$despres" ] || [ "$(date -u +%H)" = "20" ]; then
             node eines/actualitza-detalls.mjs || echo "Actes: error, es tornarà a provar"
             node eines/actualitza-classificacions.mjs || echo "Classificacions: error, es tornarà a provar"
+          else
+            # Actes que la FFIB encara no tenia completes quan va sortir el resultat: es tornen a mirar a cada passada.
+            node eines/actualitza-detalls.mjs --pendents || echo "Actes pendents: error, es tornarà a provar"
           fi
           git config user.name "web-ce-sineu"
           git config user.email "web-ce-sineu@users.noreply.github.com"

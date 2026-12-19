@@ -23,6 +23,8 @@ const ARREL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PARTITS = join(ARREL, "dades", "partits-ffib.js");
 const SORTIDA = join(ARREL, "dades", "detalls-ffib.js");
 const tots = process.argv.includes("--tots");
+// --pendents: només els partits jugats dels darrers 4 dies que encara no tenen l'acta completa.
+const pendents = process.argv.includes("--pendents");
 const nomesIds = (process.argv[process.argv.indexOf("--ids") + 1] || "").split(",").filter(x => process.argv.includes("--ids") && x);
 
 // ---------- Text ----------
@@ -170,7 +172,14 @@ async function main() {
   let vell = {}; try { vell = (await llegeixJS(SORTIDA)).partits || {}; } catch { /* primera vegada */ }
   const fa10 = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10);
   const jugats = partits.filter(p => p.gols);
-  const cal = nomesIds.length ? jugats.filter(p => nomesIds.includes(p.id)) : jugats.filter(p => tots || !vell[p.id] || p.data >= fa10);
+  const fa4 = new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10);
+  // Gols que no quadren: a base sovint no hi ha golejadors, així que només es reintenta 2 dies.
+  const fa2 = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), avui = new Date().toISOString().slice(0, 10);
+  const incompleta = (d, p) => !d || !d.alineacions || (!d.golsQuadren && p.data >= fa2);
+  const cal = nomesIds.length ? jugats.filter(p => nomesIds.includes(p.id))
+    : pendents ? jugats.filter(p => p.data >= fa4 && p.data <= avui && incompleta(vell[p.id], p))
+    : jugats.filter(p => tots || !vell[p.id] || p.data >= fa10);
+  if (pendents && !cal.length) { console.log("Cap acta pendent"); return; }
   console.log(`Actes per baixar: ${cal.length} de ${jugats.length} partits jugats`);
   await novaSessio();
   const nou = { ...vell }; let ok = 0, ko = 0, avisos = 0;
