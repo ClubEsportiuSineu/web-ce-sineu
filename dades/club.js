@@ -69,7 +69,7 @@ window.DADES = {
     { slug:"dia-historic-menorca", tipus:"Afició", data:"2026-12-19",
       titular:"Un dia històric: els dos primers equips, a Menorca",
       entradeta:"El femení i el primer equip masculí juguen avui a Menorca. Viatgen junts en el mateix avió i amb molta afició darrere.",
-      foto:"img/cartells/menorca-19-desembre-2026.jpg", cartell:"img/cartells/menorca-19-desembre-2026.jpg",
+      foto:"img/noticies/menorca-avio-2026.jpg", cartell:"img/cartells/menorca-19-desembre-2026.jpg",
       cos:[
         "Avui, dissabte 19 de desembre, vivim un dia històric. Els dos primers equips del club juguen a Menorca el mateix dia, i ho fan junts: el femení i el primer equip masculí viatgen en el mateix avió.",
         "I no hi van tots sols. Molta afició del Sineu ha fet la travessia per acompanyar-los i animar-los a les dues grades.",
