@@ -153,7 +153,8 @@ async function obte(url, salts = 0) {
   return new TextDecoder("windows-1252").decode(await r.arrayBuffer());
 }
 let peticions = 0;
-async function novaSessio() { galetes.clear(); peticions = 0; await obte("https://www.ffib.es/Fed/"); }
+async function novaSessio(intent = 0) { galetes.clear(); peticions = 0;
+  try { await obte("https://www.ffib.es/Fed/"); } catch (e) { if (intent >= 3) throw e; await espera(15000 * (intent + 1)); return novaSessio(intent + 1); } }
 const espera = ms => new Promise(r => setTimeout(r, ms));
 async function baixaActa(id, reintent = false) {
   if (peticions >= 6) await novaSessio();
@@ -185,7 +186,7 @@ async function main() {
   const nou = { ...vell }; let ok = 0, ko = 0, avisos = 0;
   for (const p of cal) {
     try {
-      const html = await baixaActa(p.id);
+      let html; try { html = await baixaActa(p.id); } catch { await espera(15000); await novaSessio(); html = await baixaActa(p.id); }
       if (!html) { ko++; continue; }
       const acta = analitzaActa(html);
       const d = prepara(acta, EQUIPS_AMB_NOMS.includes(p.equip));

@@ -40,7 +40,11 @@ async function obte(url, salts = 0) {
 let peticions = 0;
 async function novaSessio() { galetes.clear(); peticions = 0; await obte("https://www.ffib.es/Fed/"); }
 const espera = ms => new Promise(r => setTimeout(r, ms));
-async function demana(url) { if (peticions >= 6) await novaSessio(); peticions++; const h = await obte(url); await espera(1500); return h; }
+// Si la FFIB falla (503, «fetch failed»: passa quan va saturada), es torna a provar amb sessió nova i esperes creixents.
+async function demana(url, intent = 0) {
+  try { if (peticions >= 6) await novaSessio(); peticions++; const h = await obte(url); await espera(1500); return h; }
+  catch (e) { if (intent >= 3) throw e; await espera(10000 * (intent + 1)); try { await novaSessio(); } catch {} return demana(url, intent + 1); }
+}
 
 // ---------- Escuts (s'afegeixen als que ja han sortit de les actes) ----------
 const clauClub = n => (n || "").toUpperCase().replace(/\s*"[A-Z]"\s*$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
@@ -93,7 +97,7 @@ async function main() {
     if (!p.equip) continue;
     if (p.gols || !perEquip[p.equip]) perEquip[p.equip] = { competicio: p.competicio.replace(/\s+Campo$/i, ""), grup: p.grup };
   }
-  await novaSessio();
+  for (let i = 0; ; i++) { try { await novaSessio(); break; } catch (e) { if (i >= 3) throw e; await espera(15000 * (i + 1)); } }
   const portada = await demana(`${NPCD}NFG_CmpJornada?cod_primaria=1000110&temporada=${TEMPORADA}`);
   const comps = [...portada.matchAll(/<option value=(\d+)>\s*([^<]+?)\s*<\/option>/gi)].map(m => ({ codi: m[1], nom: clau(m[2]) }));
   const sortida = {}; const escutsNous = {};

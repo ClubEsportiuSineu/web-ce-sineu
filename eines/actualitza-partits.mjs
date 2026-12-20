@@ -85,7 +85,8 @@ async function obte(url, salts = 0) {
   return new TextDecoder("windows-1252").decode(await r.arrayBuffer());
 }
 let peticions = 0;
-async function novaSessio() { galetes.clear(); peticions = 0; await obte("https://www.ffib.es/Fed/"); }
+async function novaSessio(intent = 0) { galetes.clear(); peticions = 0;
+  try { await obte("https://www.ffib.es/Fed/"); } catch (e) { if (intent >= 3) throw e; await new Promise(r => setTimeout(r, 15000 * (intent + 1))); return novaSessio(intent + 1); } }
 async function baixa(d1, d2, reintent = false) {
   // La FFIB deixa de respondre resultats després d'unes quantes consultes per sessió.
   if (peticions >= 6) await novaSessio();
