@@ -1,5 +1,5 @@
 # Actualitza la web amb les dades de la FFIB i la publica a GitHub Pages.
-# - Cada mitja hora, tots els dies (actes i classificacions quan hi ha canvis i cada vespre).
+# - Cada mitja hora, tots els dies: partits, resultats i actes pendents. Classificacions cada hora.
 # - També es publica cada vegada que es puja un canvi a «main».
 # Tot funciona amb els scripts de la carpeta eines/, sense cap servei extern.
 name: Web CE Sineu
@@ -42,6 +42,10 @@ jobs:
           else
             # Actes que la FFIB encara no tenia completes quan va sortir el resultat: es tornen a mirar a cada passada.
             node eines/actualitza-detalls.mjs --pendents || echo "Actes pendents: error, es tornarà a provar"
+            # Classificacions: cada hora (la FFIB les sol tancar més tard que els resultats).
+            if [ "$(date -u +%M)" -lt 30 ]; then
+              node eines/actualitza-classificacions.mjs || echo "Classificacions: error, es tornarà a provar"
+            fi
           fi
           git config user.name "web-ce-sineu"
           git config user.email "web-ce-sineu@users.noreply.github.com"
