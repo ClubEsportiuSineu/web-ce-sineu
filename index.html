@@ -562,12 +562,11 @@ function escutDe(nomWeb, nomFFIB, cls){
   return u ? `<img class="esc${c}" src="${esc(u)}" alt="" loading="lazy">` : `<span class="esc ini${c}" aria-hidden="true">${esc(inicials(nomWeb))}</span>`;
 }
 function llocXip(p){ return esCasa(p) ? '<span class="xip casa">A Son Magí</span>' : '<span class="xip fora">Desplaçament</span>'; }
-// Futbol base: als llistats només Victòria / Empat / Derrota; el marcador, dins la fitxa del partit.
+// Tots els equips, també el futbol base, mostren el marcador (decisió del club, 20/12/2026).
 const esBase = id => !!(equip(id)||{}).base;
 function veredicte(p){ const [l,v]=p.gols; const g = esNos(p.local) ? l>v : v>l; return l===v ? "Empat" : g ? "Victòria" : "Derrota"; }
 function marcador(p, complet){
   const [l,v]=p.gols; const r = veredicte(p);
-  if(esBase(p.equip) && !complet) return `<span class="veredicte ${r==="Victòria"?"g":r==="Empat"?"e":"d"}">${r}</span>`;
   return `<span class="marcador${r==="Victòria"?" g":""}" title="${r}">${l}–${v}</span>`;
 }
 function escut(el){
