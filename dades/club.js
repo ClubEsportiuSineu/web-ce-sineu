@@ -35,16 +35,16 @@ window.DADES = {
   // --------------------------------------------------------------- EQUIPS
   // L'id ha de coincidir amb el que assigna eines/actualitza-partits.mjs.
   equips: [
-    { id:"primer", nom:"Primer equip", seccio:"Masculí", curt:"1r equip", categoria:"Tercera Federació · Grup 11", foto:"img/equips/primer.jpg",
+    { id:"primer", nom:"Masculí 3a RFEF", seccio:"Masculí", curt:"3a RFEF", categoria:"Tercera Federació · Grup 11", foto:"img/equips/primer.jpg",
       cosTecnic:[{ nom:"Amador Gacías", rol:"Entrenador" }] },
-    { id:"filial", nom:"Filial masculí", seccio:"Masculí", curt:"Filial", categoria:"Primera Regional · Grup B", foto:"img/equips/filial.jpg" },
-    { id:"femeni", nom:"Femení", seccio:"Femení", curt:"Femení", categoria:"Femenina Autonòmica", foto:"img/equips/femeni.jpg" },
-    { id:"femeni-filial", nom:"Filial femení", seccio:"Femení", curt:"Filial fem.", categoria:"Femenina Regional", foto:"img/equips/femeni-filial.jpg" },
-    { id:"alevi-infantil-femeni", base:true, nom:"Aleví-Infantil femení", seccio:"Femení", curt:"Al-Inf fem.", categoria:"Futbol 7 femení aleví/infantil", foto:"img/equips/alevi-infantil-femeni.jpg" },
-    { id:"juvenil", base:true, nom:"Juvenil", seccio:"Futbol base", curt:"Juvenil", categoria:"Juvenil Preferent · Grup B", foto:"img/equips/juvenil.jpg" },
-    { id:"cadet", base:true, nom:"Cadet", seccio:"Futbol base", curt:"Cadet", categoria:"Cadet Primera Regional · Grup C", foto:"img/equips/cadet.jpg" },
+    { id:"filial", nom:"Masculí Regional", seccio:"Masculí", curt:"Masc. Regional", categoria:"Primera Regional · Grup B", foto:"img/equips/filial.jpg" },
+    { id:"femeni", nom:"Femení Autonòmica", seccio:"Femení", curt:"Fem. Autonòmica", categoria:"Femenina Autonòmica", foto:"img/equips/femeni.jpg" },
+    { id:"femeni-filial", nom:"Femení Regional", seccio:"Femení", curt:"Fem. Regional", categoria:"Femenina Regional", foto:"img/equips/femeni-filial.jpg" },
+    { id:"juvenil", base:true, nom:"Juvenil Preferent", seccio:"Futbol base", curt:"Juvenil Pref.", categoria:"Juvenil Preferent · Grup B", foto:"img/equips/juvenil.jpg" },
+    { id:"cadet", base:true, nom:"Cadet Primera Regional", seccio:"Futbol base", curt:"Cadet 1a Reg.", categoria:"Cadet Primera Regional · Grup C", foto:"img/equips/cadet.jpg" },
     { id:"infantil-2", base:true, nom:"Infantil Primera Regional", seccio:"Futbol base", curt:"Infantil 1a Reg.", categoria:"Infantil Primera Regional · Grup D", foto:"img/equips/infantil-2.jpg" },
     { id:"infantil-1", base:true, nom:"Infantil Sub-13", seccio:"Futbol base", curt:"Infantil Sub-13", categoria:"Infantil Sub-13 Preferent · Grup C", foto:"img/equips/infantil-1.jpg" },
+    { id:"alevi-infantil-femeni", base:true, nom:"Aleví-Infantil femení", seccio:"Futbol base", curt:"Al-Inf fem.", categoria:"Futbol 7 femení aleví/infantil", foto:"img/equips/alevi-infantil-femeni.jpg" },
     { id:"alevi-2", base:true, nom:"Aleví Primera Regional", seccio:"Futbol base", curt:"Aleví 1a Reg.", categoria:"Aleví Primera Regional · Grup E", foto:"img/equips/alevi-2.jpg" },
     { id:"alevi-1", base:true, nom:"Aleví Sub-11", seccio:"Futbol base", curt:"Aleví Sub-11", categoria:"Aleví Sub-11 Preferent · Grup E", foto:"img/equips/alevi-1.jpg" },
     { id:"benjami-2", base:true, nom:"Benjamí Primera Regional", seccio:"Futbol base", curt:"Benjamí 1a Reg.", categoria:"Benjamí Primera Regional · Grup E", foto:"img/equips/benjami-2.jpg" },
