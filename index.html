@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CE Sineu · Web oficial</title>
 <meta name="claude:search" content="Web oficial del CE Sineu: pròxim partit, calendari i resultats de tots els equips, notícies, club i botiga.">
-<meta name="description" content="Club Esportiu Sineu. Partits, equips, actualitat i club.">
+<meta name="description" content="Web oficial del Club Esportiu Sineu (Mallorca): partits, resultats i classificacions de tots els equips, del primer equip a l'escoleta, actualitat del club i camp de Son Magí.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="img/app/favicon-48-v2.png">
@@ -693,7 +693,7 @@ function pPortada(){
         <p class="lema">Web oficial del Club Esportiu Sineu</p>
       </div>
     </div>
-    <div class="wrap fitxa">
+    <div class="wrap fitxa" data-nosnippet>
       ${dest ? `<article class="cartell-partit compte" data-compte="${esc(dest.inici)}">
         <div class="cp-top"><span id="pp">Aquesta setmana</span><span>${esc(dest.lloc)}</span></div>
         <h2 class="ce-titol">${esc(dest.titol)}</h2>
@@ -721,7 +721,7 @@ function pPortada(){
     </div>
   </section>
 
-  <section class="seccio"><div class="wrap">
+  <section class="seccio" data-nosnippet><div class="wrap">
     ${capSec("Tot el club","Partits de la setmana", s?`Tots els equips, ${rang(s)}.`:"", `<a class="mes" href="#/partits">Calendari ›</a>`)}
     <div class="llegenda"><span><i style="background:var(--vermell)"></i>A Son Magí</span><span><i style="background:var(--negre)"></i>Desplaçament</span></div>
     ${s&&s.partits.length?perDies(s.partits):`<p class="buida">No hi ha partits programats.</p>`}
