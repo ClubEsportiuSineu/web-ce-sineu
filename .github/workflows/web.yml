@@ -1,11 +1,13 @@
 # Actualitza la web amb les dades de la FFIB i la publica a GitHub Pages.
-# - Cada mitja hora, tots els dies: partits, resultats i actes pendents. Classificacions cada hora.
+# - Caps de setmana de dia cada quart d'hora; la resta, cada mitja hora: partits, resultats i actes. Classificacions cada hora (o quan canvien resultats).
 # - També es publica cada vegada que es puja un canvi a «main».
 # Tot funciona amb els scripts de la carpeta eines/, sense cap servei extern.
 name: Web CE Sineu
 on:
   schedule:
-    - cron: "7,37 * * * *"    # cada mitja hora (hora UTC)
+    - cron: "7,22,37,52 7-21 * * 0,6"   # dissabte i diumenge de 8 a 22.59 h (Mallorca): cada quart d'hora
+    - cron: "7,37 0-6,22,23 * * 0,6"    # dissabte i diumenge de nit: cada mitja hora
+    - cron: "7,37 * * * 1-5"            # dilluns a divendres: cada mitja hora
   push:
     branches: [main]
   workflow_dispatch: {}
