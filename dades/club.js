@@ -154,6 +154,16 @@ window.DADES = {
   // 781718: filial femení contra Sp. Sta Ponsa Talarrubias (equip retirat; la FFIB hi posa un 10-0).
   partitsAmagats: ["781718"],
 
+  // Compte enrere a la portada, en lloc del pròxim partit del primer equip, fins a la data «fins».
+  // Per llevar-lo: posau destacat: null.
+  destacat: {
+    titol: "VI Memorial Bernat Brunet",
+    inici: "2026-12-24T09:30", fins: "2026-12-24T14:00",
+    lloc: "Son Magí · Sineu",
+    text: "Prebenjamins, benjamins i alevins. Dijous 24 de desembre, a partir de les 9.30 h.",
+    enllac: "#/actualitat/memorial-bernat-brunet-2026", boto: "Programa de partits"
+  },
+
   // --------------------------------------------------------- PATROCINADORS
   // principal: true = surten més grans i primer. url: web del patrocinador (opcional).
   // Nivells: principal:true = logo gran · sense marca = logo a la graella ·

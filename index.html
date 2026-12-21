@@ -412,6 +412,13 @@ body{background:#fff}
 .cp-hora{font-family:var(--titol);font-size:64px;line-height:1;letter-spacing:1px}
 .cp-on{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 14px 2px;text-align:center;font-weight:600;color:#ddd}
 .cp-acc{position:relative;z-index:1;display:flex;gap:10px;padding:16px;flex-wrap:wrap}
+.ce-titol{position:relative;z-index:1;font-family:var(--titol);font-weight:400;font-size:40px;line-height:1;text-transform:uppercase;text-align:center;padding:14px 16px 4px}
+.ce-temps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 16px 4px}
+.ce-temps div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 4px;text-align:center}
+.ce-temps b{display:block;font-family:var(--titol);font-weight:400;font-size:44px;line-height:1}
+.ce-temps span{font-family:var(--cond);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#ddd}
+.ce-ara{position:relative;z-index:1;text-align:center;font-family:var(--cond);font-weight:800;font-size:26px;text-transform:uppercase;padding:8px}
+@media(min-width:900px){.ce-titol{font-size:54px}.ce-temps b{font-size:60px}}
 .cp-acc .boto{flex:1 1 140px}
 .pas-app{background:#fff;border:1px solid var(--linia);border-radius:var(--r);padding:18px 20px}.pas-app h3{font-family:var(--cond);font-size:22px;text-transform:uppercase;margin:0 0 8px}.pas-app ol{margin:0;padding-left:20px;line-height:1.6}
 .boto.blanc-buit{background:transparent;border:2px solid #fff;color:#fff}
@@ -671,6 +678,7 @@ function darrersResultats(){
 /* ---------- PÀGINES ---------- */
 function pPortada(){
   const p = proxim("primer");
+  const dest = D.destacat && new Date() < new Date(D.destacat.fins) ? D.destacat : null;
   const ult = resultats("primer").filter(x=>dt(x.data)<=avui)[0];
   const s = setmana(); const dr = darrersResultats();
   const ns = D.noticies.slice().sort((a,b)=>b.data.localeCompare(a.data));
@@ -686,7 +694,17 @@ function pPortada(){
       </div>
     </div>
     <div class="wrap fitxa">
-      ${p ? `<article class="cartell-partit">
+      ${dest ? `<article class="cartell-partit compte" data-compte="${esc(dest.inici)}">
+        <div class="cp-top"><span id="pp">Aquesta setmana</span><span>${esc(dest.lloc)}</span></div>
+        <h2 class="ce-titol">${esc(dest.titol)}</h2>
+        <div class="ce-temps" aria-live="off">${["dies","hores","minuts","segons"].map(u=>`<div><b data-u="${u}">–</b><span>${u}</span></div>`).join("")}</div>
+        <p class="ce-ara" hidden>Ja hi som! Vine a Son Magí.</p>
+        <div class="cp-on"><span>${esc(dest.text)}</span></div>
+        <div class="cp-acc">
+          <a class="boto vermell" href="${esc(dest.enllac)}">${esc(dest.boto||"Més informació")}</a>
+          <a class="boto blanc-buit" href="#/partits">Calendari</a>
+        </div>
+      </article>` : p ? `<article class="cartell-partit">
         <div class="cp-top"><span id="pp">Pròxim partit</span><span>Tercera Federació${p.jornada?" · J"+p.jornada:""}</span></div>
         <div class="cp-duel">
           <div class="cp-eq${esNos(p.local)?" nos":""}">${escutDe(p.local,p.localFFIB,"gran")}<b>${esc(p.local)}</b></div>
@@ -1185,6 +1203,11 @@ function copia(u){ (navigator.clipboard?navigator.clipboard.writeText(u):Promise
 let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
 
 pintaMenus(); pintaPeu();
+setInterval(()=>{ const c=document.querySelector("[data-compte]"); if(!c) return;
+  let r=Math.max(0,Math.floor((new Date(c.dataset.compte)-new Date())/1000));
+  const v={dies:Math.floor(r/86400),hores:Math.floor(r%86400/3600),minuts:Math.floor(r%3600/60),segons:r%60};
+  c.querySelectorAll("[data-u]").forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(b.dataset.u==="dies"?1:2,"0"));
+  if(r===0){ c.querySelector(".ce-temps").hidden=true; c.querySelector(".ce-ara").hidden=false; } },1000);
 window.addEventListener("hashchange",ruta); ruta();
 })();
 </script>
