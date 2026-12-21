@@ -100,7 +100,7 @@ async function main() {
   for (let i = 0; ; i++) { try { await novaSessio(); break; } catch (e) { if (i >= 3) throw e; await espera(15000 * (i + 1)); } }
   const portada = await demana(`${NPCD}NFG_CmpJornada?cod_primaria=1000110&temporada=${TEMPORADA}`);
   const comps = [...portada.matchAll(/<option value=(\d+)>\s*([^<]+?)\s*<\/option>/gi)].map(m => ({ codi: m[1], nom: clau(m[2]) }));
-  const sortida = {}; const escutsNous = {};
+  let sortida = {}; const escutsNous = {};
   for (let [equip, { competicio, grup }] of Object.entries(perEquip)) {
     try {
       // Algunes files de la FFIB duen competició i grup junts («... GRUPO E Campo»): els separam.
@@ -135,6 +135,13 @@ async function main() {
   }
   await desaEscuts(escutsNous);
   if (!Object.keys(sortida).length) throw new Error("Cap classificació: no es sobreescriuen les dades.");
+  // Els equips que aquesta vegada han fallat (FFIB saturada) conserven la darrera classificació bona.
+  try { const t = await readFile(SORTIDA, "utf8"); const vell = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).equips || {};
+    const perduts = Object.keys(vell).filter(k => !sortida[k] && perEquip[k]);
+    for (const k of perduts) sortida[k] = vell[k];
+    if (perduts.length) console.warn("Es conserven les anteriors de:", perduts.join(", "));
+    const ordre = Object.keys(perEquip); const ord = {}; for (const k of ordre) if (sortida[k]) ord[k] = sortida[k]; Object.assign(ord, sortida); sortida = ord;
+  } catch {}
   await writeFile(SORTIDA, "// Fitxer generat automàticament per eines/actualitza-classificacions.mjs. No l'editeu a mà.\nwindow.CLASSIFICACIONS_FFIB = "
     + JSON.stringify({ actualitzat: new Date().toISOString(), font: "FFIB · Clasificaciones", equips: sortida }).replace(/},"([a-z-]+)":\{/g, '},\n"$1":{') + ";\n");
   console.log(`OK: ${Object.keys(sortida).length} classificacions -> ${SORTIDA}`);
