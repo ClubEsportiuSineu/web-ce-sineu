@@ -205,7 +205,7 @@ async function main() {
     } catch (e) { ko++; fallades.push(p); console.warn(p.id, e.message); }
     await espera(1500);
   }
-  cua = fallades;
+  cua = fallades.filter(p => p.data >= fa4); // només es reinsisteix amb els partits recents
   }
   await baixaEscuts(partits, nou);
   if (Object.keys(nou).length === 0) throw new Error("No s'ha pogut llegir cap acta: no es sobreescriuen les dades.");
