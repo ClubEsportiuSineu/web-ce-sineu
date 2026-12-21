@@ -52,7 +52,9 @@ window.DADES = {
     { id:"prebenjami-2", base:true, nom:"Prebenjamí", seccio:"Futbol base", curt:"Prebenjamí", categoria:"Prebenjamí · Grup D", foto:"img/equips/prebenjami-2.jpg" },
     { id:"prebenjami-1", base:true, nom:"Prebenjamí Sub-7", seccio:"Futbol base", curt:"Prebenj. Sub-7", categoria:"Prebenjamí Sub-7 · Grup C", foto:"img/equips/prebenjami-1.jpg" },
     { id:"escoleta", base:true, nom:"Escoleta", seccio:"Futbol base", curt:"Escoleta", categoria:"Iniciació al futbol (sense competició federada)", foto:"img/equips/escoleta.jpg",
-      fotos:["img/equips/escoleta.jpg","img/equips/escoleta-b.jpg","img/equips/escoleta-c.jpg"] }
+      fotos:["img/equips/escoleta-c.jpg","img/equips/escoleta-b.jpg","img/equips/escoleta.jpg"],
+      // A la galeria de la presentació: una foto per grup, per edats.
+      galeria:[["img/equips/escoleta-c.jpg","Escoleta 3 anys"],["img/equips/escoleta-b.jpg","Escoleta 4 anys"],["img/equips/escoleta.jpg","Escoleta 5 anys"]] }
   ],
 
   // ---------------------------------------------- CORRECCIONS DE PARTITS

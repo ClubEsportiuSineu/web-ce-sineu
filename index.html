@@ -986,7 +986,7 @@ function plantillaEquip(e){
 function pGaleria(){
   return `${capPagina("Temporada "+D.club.temporada,"Presentació dels equips","Les fotos de tots els equips del CE Sineu. Toca una foto per veure-la gran.")}
   <div class="wrap seccio"><div class="galeria">
-    ${D.equips.map(e=>`<figure><img src="${esc(e.foto)}" alt="${esc(e.nom)}" loading="lazy" data-gran="${esc(e.foto)}"><figcaption>${esc(e.nom)}<a href="#/equip/${e.id}">Equip ›</a></figcaption></figure>`).join("")}
+    ${D.equips.flatMap(e=>(e.galeria||[[e.foto,e.nom]]).map(([f,n])=>`<figure><img src="${esc(f)}" alt="${esc(n)}" loading="lazy" data-gran="${esc(f)}"><figcaption>${esc(n)}<a href="#/equip/${e.id}">Equip ›</a></figcaption></figure>`)).join("")}
     <figure><img src="${esc(D.directiva.foto)}" alt="Equip directiu" loading="lazy" data-gran="${esc(D.directiva.foto)}"><figcaption>Equip directiu<a href="#/club">Club ›</a></figcaption></figure>
   </div></div>`;
 }
