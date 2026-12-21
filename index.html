@@ -655,15 +655,16 @@ document.addEventListener("click",e=>{ const f=e.target.closest("[data-filtre]")
   document.querySelectorAll(".minut .ev").forEach(li=>li.hidden = g!=="tot" && li.dataset.g!==g); });
 document.addEventListener("click",e=>{ const i=e.target.closest("[data-gran]"); if(i){ const v=$("#visor"); v.querySelector("img").src=i.dataset.gran; v.querySelector("img").alt=i.alt||""; v.classList.add("on"); } });
 
-/* Setmana de referència. De dilluns a dimecres es manté la setmana anterior (amb els resultats);
+/* Setmana de referència. De dilluns a dimecres es manté la setmana anterior (amb els resultats) més els partits entre setmana fins dimecres;
    a partir de dijous, la setmana actual (jugats i pendents). Si no hi ha res, la del pròxim partit pendent. */
 function setmana(){
   const dilluns = d => { const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
-  const deSetmana = dl => { const dg=new Date(dl); dg.setDate(dl.getDate()+6);
+  const deSetmana = (dl, dies=6) => { const dg=new Date(dl); dg.setDate(dl.getDate()+dies);
     return { dl, dg, partits: D.partits.filter(x=>{const t=dt(x.data); return t>=dl&&t<=dg;}).sort(ordena) }; };
   const actual = dilluns(avui);
   if((avui.getDay()+6)%7 <= 2){ const ant=new Date(actual); ant.setDate(actual.getDate()-7);
-    const s=deSetmana(ant); if(s.partits.some(x=>x.estat==="jugat")) return s; }
+    // També els partits entre setmana (dilluns a dimecres) que vénen després d'aquell cap de setmana.
+    const s=deSetmana(ant, 9); if(s.partits.some(x=>x.estat==="jugat")) return s; }
   const s=deSetmana(actual); if(s.partits.length) return s;
   const ref = pendents().find(p=>dt(p.data)>=avui);
   return ref ? deSetmana(dilluns(dt(ref.data))) : null;
