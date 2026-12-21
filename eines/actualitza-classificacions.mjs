@@ -34,6 +34,8 @@ async function obte(url, salts = 0) {
     "Cookie": [...galetes].map(([k, v]) => `${k}=${v}`).join("; ") } });
   for (const c of r.headers.getSetCookie?.() || []) { const [kv] = c.split(";"); const i = kv.indexOf("="); galetes.set(kv.slice(0, i).trim(), kv.slice(i + 1)); }
   if (r.status >= 300 && r.status < 400 && r.headers.get("location") && salts < 6) return obte(new URL(r.headers.get("location"), url).href, salts + 1);
+  // 403/429: la FFIB ens limita. Aturam tot de seguida (sense reintents) per no empitjorar-ho.
+  if (r.status === 403 || r.status === 429) { console.error(`FFIB ${r.status}: ens limita, aturam fins a la propera passada`); process.exit(3); }
   if (!r.ok) throw new Error(`FFIB ${r.status} a ${url}`);
   return new TextDecoder("windows-1252").decode(await r.arrayBuffer());
 }

@@ -32,9 +32,19 @@ jobs:
       - name: Dades de la FFIB
         if: github.event_name != 'push'
         run: |
+          # Passades extra dels caps de setmana (minuts 22 i 52): només si hi ha un partit del Sineu en joc
+          # o acabat de jugar. Així no carregam la FFIB quan no cal.
+          min=$(date -u +%M)
+          if { [ "$min" -ge 15 ] && [ "$min" -lt 30 ]; } || [ "$min" -ge 45 ]; then
+            if [ "$(node eines/hi-ha-partit-en-joc.mjs)" != "si" ]; then
+              echo "Cap partit en joc: no es consulta la FFIB"; echo "SENSE_CANVIS=1" >> "$GITHUB_ENV"; exit 0
+            fi
+          fi
           resultats() { node -e "global.window={};require('./dades/partits-ffib.js');console.log(JSON.stringify(window.PARTITS_FFIB.partits))" | sha1sum; }
           abans=$(resultats)
-          node eines/actualitza-partits.mjs || { sleep 60; node eines/actualitza-partits.mjs; }
+          codi=0; node eines/actualitza-partits.mjs || codi=$?
+          if [ $codi -eq 3 ]; then echo "SENSE_CANVIS=1" >> "$GITHUB_ENV"; exit 0; fi
+          if [ $codi -ne 0 ]; then sleep 60; node eines/actualitza-partits.mjs || { echo "SENSE_CANVIS=1" >> "$GITHUB_ENV"; exit 0; }; fi
           despres=$(resultats)
           # Actes i classificacions només quan hi ha canvis en partits o resultats
           # (i sempre el primer cop del dia, per si la FFIB ha corregit alguna cosa).
@@ -44,8 +54,9 @@ jobs:
           else
             # Actes que la FFIB encara no tenia completes quan va sortir el resultat: es tornen a mirar a cada passada.
             node eines/actualitza-detalls.mjs --pendents || echo "Actes pendents: error, es tornarà a provar"
-            # Classificacions: cada hora (la FFIB les sol tancar més tard que els resultats).
-            if [ "$(date -u +%M)" -lt 30 ]; then
+            # Classificacions: els caps de setmana, cada hora de 12 a 22 h (la FFIB les sol tancar més tard que els resultats).
+            dia=$(date -u +%u); h=$(date -u +%H)
+            if [ "$min" -lt 15 ] && [ "$dia" -ge 6 ] && [ "$h" -ge 11 ] && [ "$h" -le 21 ]; then
               node eines/actualitza-classificacions.mjs || echo "Classificacions: error, es tornarà a provar"
             fi
           fi
