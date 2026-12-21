@@ -184,10 +184,15 @@ async function main() {
   console.log(`Actes per baixar: ${cal.length} de ${jugats.length} partits jugats`);
   await novaSessio();
   const nou = { ...vell }; let ok = 0, ko = 0, avisos = 0;
-  for (const p of cal) {
+  // Si la FFIB no dona l'acta a la primera (va saturada), es torna a provar fins a 3 vegades dins la mateixa passada.
+  let cua = cal;
+  for (let volta = 0; volta < 4 && cua.length; volta++) {
+  if (volta) { console.log(`Reintent ${volta}: ${cua.length} actes`); await espera(20000 * volta); try { await novaSessio(); } catch {} }
+  const fallades = []; ko = 0;
+  for (const p of cua) {
     try {
-      let html; try { html = await baixaActa(p.id); } catch { await espera(15000); await novaSessio(); html = await baixaActa(p.id); }
-      if (!html) { ko++; continue; }
+      let html; try { html = await baixaActa(p.id); } catch { html = null; }
+      if (!html) { ko++; fallades.push(p); continue; }
       const acta = analitzaActa(html);
       const d = prepara(acta, EQUIPS_AMB_NOMS.includes(p.equip));
       // Control: els gols de l'acta han de quadrar amb el resultat oficial.
@@ -195,8 +200,10 @@ async function main() {
       d.golsQuadren = g[0] === p.gols[0] && g[1] === p.gols[1];
       if (!d.golsQuadren) { avisos++; if (process.env.DEBUG) console.warn("No quadra", p.id, g, p.gols); }
       nou[p.id] = d; ok++;
-    } catch (e) { ko++; console.warn(p.id, e.message); }
+    } catch (e) { ko++; fallades.push(p); console.warn(p.id, e.message); }
     await espera(1500);
+  }
+  cua = fallades;
   }
   await baixaEscuts(partits, nou);
   if (Object.keys(nou).length === 0) throw new Error("No s'ha pogut llegir cap acta: no es sobreescriuen les dades.");
