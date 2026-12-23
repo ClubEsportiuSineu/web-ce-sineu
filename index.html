@@ -453,10 +453,124 @@ body{background:#fff}
 .xarxa-gran b{font-family:var(--titol);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
 .xarxa-gran i{margin-left:auto;font-style:normal;font-size:30px}
 .seccio-cap .kicker{display:inline-block;background:var(--negre);color:#fff;padding:2px 8px;border-radius:4px}
+
+/* ===== v4 (desembre 2026): portada amb pestanyes, equips amb foto, capçaleres negre/vermell ===== */
+.menu-btn{margin-left:auto}
+.sr:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:99;background:#fff;color:#000;padding:12px 16px;font-weight:700}
+.hero :focus-visible,.acte:focus-visible{outline-color:#fff}
+
+/* Acte vigent amb compte enrere (club.js «destacat») */
+.acte{display:block;background:var(--vermell);color:#fff;text-decoration:none}
+.acte .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:9px;padding-bottom:10px}
+.acte b{display:block;font-family:var(--titol);font-weight:400;font-size:21px;line-height:1.25;text-transform:uppercase}
+.acte .s{font-size:15px;line-height:1.3}
+.acte .r{flex:none;text-align:right;font-size:14px;line-height:1.3;font-weight:600}
+.acte .r strong{display:block;font-family:var(--titol);font-weight:400;font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}
+
+/* Pròxim partit amb pestanyes */
+.hero{overflow:hidden}
+.h-foto{position:relative;height:clamp(130px,21svh,210px);background:#000}
+.h-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.h-foto img.alta{object-position:50% 32%}
+.h-tabs{display:flex;border-bottom:1px solid #3a3a3a;overflow-x:auto;scrollbar-width:none}
+.h-tabs::-webkit-scrollbar{display:none}
+.h-tabs button{flex:1 0 auto;max-width:150px;min-height:52px;background:none;border:0;border-bottom:4px solid transparent;color:#c9c9c9;font-family:var(--cond);font-weight:700;font-size:17px;line-height:1.1;cursor:pointer;padding:4px 8px}
+.h-tabs.poques button{flex:1 1 0;min-width:0}
+.h-tabs button[aria-pressed="true"]{color:#fff;border-color:var(--vermell)}
+.h-comp{display:flex;justify-content:space-between;gap:10px;margin:0;padding:12px 0 0;font-size:15px;color:#cfcfcf}
+.h-duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px;padding:12px 0 14px;margin:0;font-weight:400;text-align:center}
+.h-duel>span{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--titol);font-size:23px;line-height:1.2;text-transform:uppercase}
+.h-duel .esc.gran{width:62px;height:62px;padding:3px}
+.h-duel i{font-style:normal;font-family:var(--cos);font-size:26px;padding-top:12px;color:#aaa}
+.h-quan{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -18px;padding:6px 18px;background:linear-gradient(108deg,var(--vermell) 0 58%,#2a2a2a 58.2%);font-family:var(--titol);text-transform:uppercase}
+.h-quan span{font-size:21px;line-height:1.25;max-width:52%}
+.h-quan strong{font-weight:400;font-size:44px;line-height:1.25;font-variant-numeric:tabular-nums}
+.h-quan strong.pend{font-family:var(--cond);font-weight:800;font-size:19px;text-align:right}
+.h-camp{margin:0;padding:12px 0 0;font-weight:600;font-size:17px}
+.h-acc{display:flex;gap:10px;padding:14px 0 20px}
+.h-acc .boto{flex:1;padding:8px 10px;text-align:center}
+.h-tria{padding:14px 0 20px}
+.h-tria p{margin:0 0 10px;font-size:16px;line-height:1.4}
+.h-llista{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.h-llista button{min-height:44px;border:1.5px solid #666;background:none;color:#fff;border-radius:999px;padding:6px 14px;font-family:var(--cond);font-weight:700;font-size:16px;cursor:pointer}
+.h-llista button[aria-pressed="true"]{background:var(--vermell);border-color:var(--vermell)}
+.h-llista button[aria-pressed="true"]::before{content:"✓ "}
+@media(min-width:900px){
+  .h-cos{display:grid;grid-template-columns:1fr minmax(440px,calc(50vw - 60px))}
+  .h-foto{height:auto;min-height:466px}
+  .h-foto img,.h-foto img.alta{position:absolute;inset:0;object-position:50% 60%}
+  .h-dreta{padding:10px max(18px,calc((100vw - 1120px)/2 + 18px)) 0 40px;max-width:none;margin:0;width:100%}
+  .h-quan{margin:0 0 0 -40px;padding:4px 24px 4px 40px}
+  .h-quan strong{font-size:50px}.h-quan span{font-size:24px;max-width:none}
+  .h-duel>span{font-size:29px}.h-duel .esc.gran{width:80px;height:80px}.h-duel i{padding-top:24px}
+}
+
+/* Portada més curta: mateix disseny, menys aire i targetes de partit sense peu */
+.portada .seccio{padding-top:28px;padding-bottom:28px}
+.portada .seccio-cap{margin-bottom:12px}
+.portada .h-sec{font-size:30px}
+.portada .llegenda{margin:0 0 10px}
+.portada .dia{margin-bottom:12px}
+.partit.curt{margin-bottom:6px}
+.partit.curt .p-cap{padding-top:6px}
+.partit.curt .p-cap .eqp{white-space:nowrap}
+.partit.curt .p-cap .on{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--cos);font-weight:500;text-transform:none;letter-spacing:0}
+.partit.curt .p-duel{padding-top:2px;padding-bottom:7px}
+.partit.curt .marcador{font-size:22px;padding:1px 10px}
+.partit.curt .p-hora{font-size:22px}
+.portada .targetes a{min-height:0;padding:12px 14px}
+.portada .botiga{padding:14px 16px;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+.portada .botiga h3{font-size:24px;line-height:1.15}
+.portada .botiga p{font-size:15px;line-height:1.35}
+.portada .botiga .boto{padding:8px 14px;font-size:16px}
+.portada .xifres{margin:12px 0 16px}
+.portada .patros-buit{padding:16px;font-size:18px}
+@media(max-width:899px){.portada .h-sec{font-size:27px}.portada .club-graella{gap:14px}.portada .club-graella>img{aspect-ratio:16/9;object-position:50% 40%}}
+@media(min-width:900px){.portada .dues{columns:2;column-gap:28px}.portada .dues .dia{break-inside:avoid}.portada .dos-blocs{grid-template-columns:1fr 1fr}}
+
+/* Partits: desplegable amb el nom complet */
+.filtres label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+@media(max-width:899px){.filtres{position:static}}
+.sel{width:100%;max-width:420px;min-height:48px;font:inherit;font-weight:600;padding:8px 40px 8px 14px;border:2px solid var(--negre);border-radius:12px;color:var(--negre);appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23d0101f' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.filtres{background:#fff}
+
+/* Cartells: sempre sencers a la previsualització */
+.not .foto.cart .fons{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(16px) brightness(.55)}
+.not .foto.cart img{position:absolute;inset:0;object-fit:contain}
+@media(max-width:899px){.not.petita .foto.cart{min-height:150px}}
+.article h1{line-height:1.15}
+.article .cartell{margin:20px auto 22px}
+
+/* Equips */
+.eq-foto{position:relative;display:block;text-decoration:none;background:var(--negre);color:#fff;border-radius:6px;overflow:hidden}
+.eq-foto img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 65%}
+.eq-foto div{padding:12px 16px 14px}
+.eq-foto b{display:block;font-family:var(--titol);font-weight:400;font-size:25px;line-height:1.25;text-transform:uppercase}
+.eq-foto span{display:block;font-size:15px;color:#d0d0d0}
+.eq-ll{display:grid;column-gap:40px}
+.eq-ll a{display:grid;grid-template-columns:84px minmax(0,1fr) 14px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linia);text-decoration:none}
+.eq-ll a:hover{background:var(--gris)}
+.eq-ll img{width:84px;height:56px;object-fit:cover;object-position:50% 65%;border-radius:4px}
+.eq-ll b{display:block;font-size:18px;line-height:1.25}
+.eq-ll span span{display:block;font-size:15px;line-height:1.35;color:var(--suau)}
+@media(min-width:700px){.eq-g{grid-template-columns:1fr 1fr!important}}
+@media(min-width:800px){.eq-ll{grid-template-columns:1fr 1fr}}
+.eq-g{grid-template-columns:1fr 1fr;gap:10px}
+.eq-foto div{padding:9px 11px 12px}
+.eq-foto b{font-size:18px}.eq-foto span{font-size:14px;line-height:1.35}
+@media(min-width:700px){.eq-g{gap:16px}.eq-foto div{padding:12px 16px 14px}.eq-foto b{font-size:25px}.eq-foto span{font-size:15px}}
+
+/* Capçaleres de pàgina: negre amb el tall vermell */
+.cap-pag{border-bottom:0;padding:18px 0 20px;background:linear-gradient(108deg,var(--negre) 0 78%,var(--vermell) 78.2%)}
+.cap-pag .ante{display:none}
+.cap-pag h1{font-size:38px;line-height:1.2;max-width:76%;overflow-wrap:break-word}
+.cap-pag p{max-width:min(72%,560px);font-size:16px;line-height:1.4;margin-top:4px}
+.cap-pag .breadcrumb{padding:0;margin-top:-10px}
+.cap-pag .breadcrumb a{display:inline-flex;min-height:44px;align-items:center;color:#fff;font-size:16px}
 </style>
 </head>
 <body>
-<a class="sr" href="#app">Ves al contingut</a>
+<a class="sr" href="#app" id="salta">Ves al contingut</a>
 
 <header class="cap">
   <div class="wrap">
@@ -603,14 +717,14 @@ function filaPartit(p, opts={}){
   else if(p.estat==="horari_pendent") mig = '<span class="p-hora pend">––:––</span>';
   else mig = `<span class="p-hora">${esc(p.hora.replace(":","."))}</span>`;
   const quan = p.estat==="jugat" ? "Final · "+dataCurta(p.data) : (opts.ambData ? dataLlarga(p.data) : (p.estat==="horari_pendent"?"Horari pendent":""));
-  return `<a class="partit${esCasa(p)?" casa":""}" href="#/partit/${p.id}">
-    <div class="p-cap"><span class="eqp">${esc(e.nom)}</span><span>${quan}</span></div>
+  return `<a class="partit${esCasa(p)?" casa":""}${opts.curt?" curt":""}" href="#/partit/${p.id}">
+    <div class="p-cap"><span class="eqp">${esc(e.nom)}</span>${opts.curt?`<span class="on">${p.estat==="horari_pendent"?"Horari pendent · ":""}${esc(p.camp||"Camp pendent")}</span>`:`<span>${quan}</span>`}</div>
     <div class="p-duel">
       <div class="p-eq${esNos(p.local)?" nos":""}">${escutDe(p.local,p.localFFIB)}<span>${esc(p.local)}</span></div>
       <div class="p-mig">${mig}</div>
       <div class="p-eq v${esNos(p.visitant)?" nos":""}">${escutDe(p.visitant,p.visitantFFIB)}<span>${esc(p.visitant)}</span></div>
     </div>
-    <div class="p-peu"><span class="on">${esc(p.camp||"Camp pendent")}</span><span class="veure">Detalls ›</span></div>
+    ${opts.curt?"":`<div class="p-peu"><span class="on">${esc(p.camp||"Camp pendent")}</span><span class="veure">Detalls ›</span></div>`}
   </a>`;
 }
 function taulaClass(id, opts={}){
@@ -647,6 +761,7 @@ const menu=$("#menu"), obre=$("#obreMenu");
 function tancaMenu(){ menu.classList.remove("obert"); obre.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
 obre.onclick=()=>{ menu.classList.add("obert"); obre.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; $("#tancaMenu").focus(); };
 $("#tancaMenu").onclick=tancaMenu;
+$("#salta").onclick=e=>{ e.preventDefault(); $("#app").focus(); };
 menu.addEventListener("click",e=>{ if(e.target.closest("a")) tancaMenu(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ tancaMenu(); $("#visor").classList.remove("on"); } });
 $("#visor").onclick=()=>$("#visor").classList.remove("on");
@@ -676,56 +791,65 @@ function darrersResultats(){
   return r.filter(p=>dt(p.data)>=lim && dt(p.data)<=avui).sort(ordena);
 }
 
+/* ---------- Pestanyes del pròxim partit ----------
+   De sèrie surten els dos primers equips. Cada persona les pot canviar; es guarda només al seu navegador. */
+const PESTANYES = ["primer","femeni"], CLAU = "cesineu-pestanyes";
+const competeix = () => D.equips.filter(x=>D.partits.some(p=>p.equip===x.id));
+let pest = null;
+try{ pest = JSON.parse(localStorage.getItem(CLAU)); }catch(e){}
+pest = (Array.isArray(pest)?pest:PESTANYES).filter(id=>competeix().some(x=>x.id===id));
+if(!pest.length) pest = PESTANYES.slice();
+const deSerie = () => pest.join()===PESTANYES.join();
+function desaPest(l){ pest=l; try{ deSerie()?localStorage.removeItem(CLAU):localStorage.setItem(CLAU,JSON.stringify(l)); }catch(e){} }
+let tabHero = null;
+function heroPartit(){
+  const tab = tabHero==="tria" || pest.includes(tabHero) ? tabHero : pest[0];
+  const tabs = [...pest.map(id=>[id,equip(id).nom]), ["tria", deSerie()?"El teu equip":"Canvia equips"]];
+  const e = equip(tab), p = e && proxim(tab);
+  const cos = tab==="tria" ? `<div class="h-tria"><p>Tria els equips que vols veure aquí. Es guarda en aquest aparell.</p>
+      <div class="h-llista" role="group" aria-label="Equips a la portada">${competeix().map(x=>`<button data-pest="${x.id}" aria-pressed="${pest.includes(x.id)}">${esc(x.nom)}</button>`).join("")}</div>
+      <div class="h-acc" style="padding:0"><button class="boto blanc" id="pestFet">Fet</button>${deSerie()?"":'<button class="boto buit-blanc" id="pestSerie">Torna als de sèrie</button>'}</div></div>`
+    : p ? `<p class="h-comp"><span>${esc(e.categoria)}</span>${p.jornada?`<span>Jornada ${p.jornada}</span>`:""}</p>
+      <h2 class="h-duel" id="pp"><span>${escutDe(p.local,p.localFFIB,"gran")}${esc(p.local)}</span><i>–</i><span>${escutDe(p.visitant,p.visitantFFIB,"gran")}${esc(p.visitant)}</span></h2>
+      <div class="h-quan"><span>${dataLlarga(p.data)}</span>${p.hora?`<strong>${esc(p.hora.replace(":","."))}</strong>`:'<strong class="pend">Horari pendent</strong>'}</div>
+      <p class="h-camp">${esCasa(p)?"":"Fora · "}${esc(p.camp||"Camp pendent")}</p>
+      <div class="h-acc"><a class="boto vermell" href="#/partit/${p.id}">Com arribar-hi</a><a class="boto buit-blanc" href="#/partits?equip=${tab}">Calendari</a></div>`
+    : `<p class="h-tria">No hi ha partits pendents d'aquest equip.</p>`;
+  const f = e || equip(pest[0]);
+  return `<div class="h-foto"><img src="${esc(f.foto)}" alt="${esc(f.nom)} del CE Sineu, temporada ${esc(D.club.temporada)}"${f.id==="primer"?"":' class="alta"'}></div>
+    <div class="wrap h-dreta"><div class="h-tabs${tabs.length<4?" poques":""}" role="group" aria-label="Pròxim partit de">${tabs.map(([id,t])=>`<button data-hero="${id}" aria-pressed="${id===tab}">${esc(t)}</button>`).join("")}</div>${cos}</div>`;
+}
+function lligaHero(){
+  const h=$("#heroP"); if(!h) return;
+  // Es carreguen abans les fotos de les altres pestanyes perquè el canvi sigui immediat.
+  pest.forEach(id=>{ new Image().src=equip(id).foto; });
+  const pinta = sel => { const x=$(".h-tabs",h).scrollLeft; h.innerHTML=heroPartit(); lligaHero(); $(".h-tabs",h).scrollLeft=x; const b=$(sel,h); if(b){ b.focus({preventScroll:true}); if(b.dataset.hero) b.scrollIntoView({block:"nearest",inline:"nearest"}); } };
+  h.querySelectorAll("[data-hero]").forEach(b=>b.onclick=()=>{ tabHero=b.dataset.hero; pinta(`[data-hero="${tabHero}"]`); });
+  h.querySelectorAll("[data-pest]").forEach(b=>b.onclick=()=>{ const id=b.dataset.pest;
+    if(pest.includes(id)){ if(pest.length===1){ toast("Hi ha d'haver almenys un equip"); return; } desaPest(pest.filter(x=>x!==id)); }
+    else desaPest([...pest,id]);
+    pinta(`[data-pest="${id}"]`); });
+  const fet=$("#pestFet"); if(fet) fet.onclick=()=>{ tabHero=pest[pest.length-1]; pinta(`[data-hero="${tabHero}"]`); };
+  const ser=$("#pestSerie"); if(ser) ser.onclick=()=>{ desaPest(PESTANYES.slice()); tabHero=null; pinta(`[data-hero="${pest[0]}"]`); };
+}
+
 /* ---------- PÀGINES ---------- */
 function pPortada(){
-  const p = proxim("primer");
   const dest = D.destacat && new Date() < new Date(D.destacat.fins) ? D.destacat : null;
-  const ult = resultats("primer").filter(x=>dt(x.data)<=avui)[0];
-  const s = setmana(); const dr = darrersResultats();
+  const s = setmana();
   const ns = D.noticies.slice().sort((a,b)=>b.data.localeCompare(a.data));
-  const [c1,...cAltres] = D.campanyes.length?D.campanyes:[null];
-  const pr = D.equips[0];
+  // L'acte que ja surt a la franja de dalt no es repeteix a «Vida de club».
+  const [c1,...cAltres] = D.campanyes.filter(c=>!dest || c.enllac!==dest.enllac);
   return `
-  <section class="hero" aria-labelledby="pp">
-    <div class="hero-img" style="background-image:url('${esc(pr.foto)}')" role="img" aria-label="Primer equip del CE Sineu, temporada ${esc(D.club.temporada)}">
-      <div class="wrap hero-tx">
-        <span class="pill"><img src="${esc(D.club.escut)}" alt="">Temporada ${esc(D.club.temporada)} · Tercera Federació</span>
-        <h1>CE Sineu</h1>
-        <p class="lema">Web oficial del Club Esportiu Sineu</p>
-      </div>
-    </div>
-    <div class="wrap fitxa" data-nosnippet>
-      ${dest ? `<article class="cartell-partit compte" data-compte="${esc(dest.inici)}">
-        <div class="cp-top"><span id="pp">Aquesta setmana</span><span>${esc(dest.lloc)}</span></div>
-        <h2 class="ce-titol">${esc(dest.titol)}</h2>
-        <div class="ce-temps" aria-live="off">${["dies","hores","minuts","segons"].map(u=>`<div><b data-u="${u}">–</b><span>${u}</span></div>`).join("")}</div>
-        <p class="ce-ara" hidden>Ja hi som! Vine a Son Magí.</p>
-        <div class="cp-on"><span>${esc(dest.text)}</span></div>
-        <div class="cp-acc">
-          <a class="boto vermell" href="${esc(dest.enllac)}">${esc(dest.boto||"Més informació")}</a>
-          <a class="boto blanc-buit" href="#/partits">Calendari</a>
-        </div>
-      </article>` : p ? `<article class="cartell-partit">
-        <div class="cp-top"><span id="pp">Pròxim partit</span><span>Tercera Federació${p.jornada?" · J"+p.jornada:""}</span></div>
-        <div class="cp-duel">
-          <div class="cp-eq${esNos(p.local)?" nos":""}">${escutDe(p.local,p.localFFIB,"gran")}<b>${esc(p.local)}</b></div>
-          <div class="cp-vs">VS</div>
-          <div class="cp-eq${esNos(p.visitant)?" nos":""}">${escutDe(p.visitant,p.visitantFFIB,"gran")}<b>${esc(p.visitant)}</b></div>
-        </div>
-        <div class="cp-quan"><span class="cp-dia">${dataLlarga(p.data)}</span><span class="cp-hora">${p.hora?esc(p.hora.replace(":",".")):"Hora pendent"}</span></div>
-        <div class="cp-on"><span>${esc(p.camp||"Camp pendent")}</span>${llocXip(p)}</div>
-        <div class="cp-acc">
-          <a class="boto vermell" href="#/partit/${p.id}">Com arribar-hi</a>
-          <a class="boto blanc-buit" href="#/partits">Calendari</a>
-        </div>
-      </article>` : `<div class="cartell-partit" style="padding:20px">No hi ha partits pendents del primer equip.</div>`}
-    </div>
-  </section>
+  <div class="portada"><h1 class="sr">CE Sineu, web oficial del Club Esportiu Sineu</h1>
+  ${dest?`<a class="acte" href="${esc(dest.enllac)}"><div class="wrap"><div><b>${esc(dest.titol)}</b><span class="s">${dataLlarga(dest.inici.slice(0,10)).split(" ").slice(0,2).join(" ")}, ${hora(dest.inici.slice(11).replace(/^0/,""))} · ${esc(dest.lloc.split(" · ")[0])}</span></div>
+    <div class="r" data-compte="${esc(dest.inici)}"><span data-ct>Falten</span><strong data-cv>–</strong></div></div></a>`:""}
+  <section class="hero" aria-label="Pròxim partit" data-nosnippet><div class="h-cos" id="heroP">${heroPartit()}</div></section>
 
   <section class="seccio" data-nosnippet><div class="wrap">
     ${capSec("Tot el club","Partits de la setmana", s?`Tots els equips, ${rang(s)}.`:"", `<a class="mes" href="#/partits">Calendari ›</a>`)}
     <div class="llegenda"><span><i style="background:var(--vermell)"></i>A Son Magí</span><span><i style="background:var(--negre)"></i>Desplaçament</span></div>
-    ${s&&s.partits.length?perDies(s.partits):`<p class="buida">No hi ha partits programats.</p>`}
+    ${s&&s.partits.length?`<div class="dues">${perDies(s.partits,{curt:true})}</div>`:`<p class="buida">No hi ha partits programats.</p>`}
   </div></section>
 
 
@@ -761,24 +885,24 @@ function pPortada(){
     </div>
   </div></section>
 
-  <section class="seccio" style="padding-top:0"><div class="wrap" style="display:grid;gap:12px">${blocBotiga()}${D.club.quotes?blocQuotes():""}</div></section>
+  <section class="seccio" style="padding-top:0"><div class="wrap dos-blocs" style="display:grid;gap:10px">${blocBotiga()}${D.club.quotes?blocQuotes():""}</div></section>
 
-  <section class="seccio vida"><div class="wrap">
+  ${c1?`<section class="seccio vida"><div class="wrap">
     ${capSec("Afició","Vida de club","")}
-    ${c1?`<div class="campanya">
+    <div class="campanya">
       <div><h3>${esc(c1.titol)}</h3><p>${esc(c1.text)}</p><a class="boto vermell" href="${c1.enllac}">${esc(c1.boto)}</a></div>
       ${c1.cartell?cartell(c1.cartell,c1.titol,""):""}
-    </div>`:""}
+    </div>
     <div class="altres">${(cAltres||[]).map(c=>`<a href="${c.enllac}"><div><b>${esc(c.titol)}</b>${ex(c)}<br><span>${esc(c.text)}</span></div><span aria-hidden="true">›</span></a>`).join("")}
       <a href="#/galeria"><div><b>Presentació 2026/27</b><br><span>Les fotos de tots els equips</span></div><span aria-hidden="true">›</span></a>
       <a href="#/historia"><div><b>La nostra història</b><br><span>Fotos d'arxiu i vídeo del club</span></div><span aria-hidden="true">›</span></a></div>
     <div style="margin-top:22px">${xarxes()}</div>
-  </div></section>
+  </div></section>`:""}
 
   <section class="seccio patros-band"><div class="wrap">
     ${capSec("CE Sineu","Amb el suport de","Empreses i entitats que caminen al costat del club.")}
     ${patrocinadors()}
-  </div></section>`;
+  </div></section></div>`;
 }
 function capSec(kicker, titol, sub, mes){
   return `<div class="seccio-cap"><div><span class="kicker">${kicker}</span><h2 class="h-sec">${titol}</h2>${sub?`<p class="sub">${sub}</p>`:""}</div>${mes||""}</div>`;
@@ -789,7 +913,7 @@ function blocBotiga(){
 }
 function tarjaNoticia(n, mida){
   return `<a class="not ${mida||""}" href="#/actualitat/${n.slug}">
-    ${foto(n.foto, "Foto pendent", n.titular)}
+    ${n.foto&&n.foto===n.cartell?`<div class="foto cart"><div class="fons" style="background-image:url('${esc(n.foto)}')"></div><img src="${esc(n.foto)}" alt="Cartell: ${esc(n.titular)}" loading="lazy"></div>`:foto(n.foto, "Foto pendent", n.titular)}
     <div class="tx"><div class="meta">${esc(n.tipus)} · <time datetime="${n.data}">${dataNoticia(n.data)}</time>${ex(n)}</div>
     <h3>${esc(n.titular)}</h3><p>${esc(n.entradeta)}</p></div></a>`;
 }
@@ -829,10 +953,8 @@ function pPartits(q){
   return `${capPagina("Temporada "+D.club.temporada,"Partits","Calendari i resultats de tots els equips del club.")}
   <div class="wrap">
     <div class="filtres">
-      <div class="xips" role="group" aria-label="Equip">
-        <button data-go="${link("equip","tots")}" aria-pressed="${eq==="tots"}">Tots</button>
-        ${amb.map(x=>`<button data-go="${link("equip",x.id)}" aria-pressed="${eq===x.id}">${esc(x.curt)}</button>`).join("")}
-      </div>
+      <label for="fEquip">Equip</label>
+      <select class="sel" id="fEquip"><option value="${link("equip","tots")}">Tots els equips</option>${amb.map(x=>`<option value="${link("equip",x.id)}"${eq===x.id?" selected":""}>${esc(x.nom)}</option>`).join("")}</select>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <div class="pestanyes" role="group" aria-label="Vista" style="flex:1 1 260px">
           <button data-go="${link("vista","proxims")}" aria-pressed="${vista==="proxims"}">Pròxims</button>
@@ -935,12 +1057,13 @@ function pPartit(id){
 
 /* Equips */
 function pEquips(){
-  const grups = ["Masculí","Femení","Futbol base"];
   return `${capPagina("Temporada "+D.club.temporada,"Equips","Del primer equip a l'escoleta: tots els equips del CE Sineu.")}
-  <div class="wrap seccio">${grups.map(g=>`<h2 class="h-sec" style="font-size:24px;margin:10px 0 12px">${g}</h2>
-    <div class="graella g3" style="margin-bottom:24px">${D.equips.filter(e=>e.seccio===g).map(e=>{
-      const p=proxim(e.id);
-      return `<a class="equip-card" href="#/equip/${e.id}"><div><b>${esc(e.nom)}</b><span>${esc(e.categoria)}</span>${p?`<span>Pròxim: ${dataCurta(p.data)}${p.hora?" · "+hora(p.hora):""} · ${esc(esNos(p.local)?p.visitant:p.local)}</span>`:""}</div><span aria-hidden="true">›</span></a>`;}).join("")}</div>`).join("")}
+  <div class="wrap seccio">${(()=>{
+    const px=e=>{ const p=proxim(e.id); return p?`<span>${dataCurta(p.data)}${p.hora?", "+hora(p.hora):""} · ${esCasa(p)?"":"Fora, "}${esc(esNos(p.local)?p.visitant:p.local)}</span>`:""; };
+    const gran=D.equips.filter(e=>!e.base), base=D.equips.filter(e=>e.base);
+    return `<div class="graella eq-g">${gran.map(e=>`<a class="eq-foto" href="#/equip/${e.id}"><img src="${esc(e.foto.replace("img/equips/","img/equips/p/"))}" alt=""><div><b>${esc(e.nom)}</b><span>${esc(e.categoria)}</span>${px(e)}</div></a>`).join("")}</div>
+    <h2 class="h-sec" style="margin:34px 0 6px">Futbol base</h2>
+    <div class="eq-ll" style="margin-bottom:26px">${base.map(e=>`<a href="#/equip/${e.id}"><img src="${esc(e.foto.replace("img/equips/","img/equips/p/"))}" alt="" loading="lazy"><span><b>${esc(e.nom)}</b>${px(e)||`<span>${esc(e.categoria)}</span>`}</span><span aria-hidden="true">›</span></a>`).join("")}</div>`; })()}
     <p><a class="boto buit" href="#/galeria">Fotos de la presentació</a></p>
   </div>`;
 }
@@ -1064,8 +1187,8 @@ function pSonMagi(){
   return `${capPagina("El club","Son Magí","El camp del CE Sineu.",`<a href="#/club">‹ El club</a>`)}
   <div class="wrap seccio">
     <div class="graella g2">
-      ${foto(null,"Foto de la graderia pendent","", "aspect-ratio:16/10;border-radius:14px")}
-      ${foto("img/equips/femeni.jpg","","Son Magí de nit, presentació dels equips","aspect-ratio:16/10;border-radius:14px")}
+      ${foto("img/son-magi.jpg","","La graderia i les banquetes de Son Magí","aspect-ratio:4/3;border-radius:14px")}
+      ${foto("img/equips/femeni.jpg","","Son Magí de nit, presentació dels equips","aspect-ratio:4/3;border-radius:14px")}
     </div>
     <dl class="dades card" style="margin-top:18px;max-width:620px">
       <div><dt>Ubicació</dt><dd>${esc(c.poble)}</dd></div>
@@ -1180,6 +1303,13 @@ function pintaPeu(){
 }
 
 /* ---------- Router ---------- */
+let focusEquip=false;
+function compte(){
+  const c=document.querySelector("[data-compte]"); if(!c) return;
+  const r=Math.max(0,Math.floor((new Date(c.dataset.compte)-new Date())/1000)), d=Math.floor(r/86400), z=n=>String(n).padStart(2,"0");
+  c.querySelector("[data-cv]").textContent = r===0?"Ara": d>0?`${d} d ${Math.floor(r%86400/3600)} h`:`${Math.floor(r/3600)}:${z(Math.floor(r%3600/60))}:${z(r%60)}`;
+  c.querySelector("[data-ct]").textContent = r===0?"Ja hi som!":"Falten";
+}
 function ruta(){
   const h=location.hash.replace(/^#/,"")||"/";
   const [path,qs]=h.split("?"); const q=new URLSearchParams(qs||"");
@@ -1194,6 +1324,8 @@ function ruta(){
   const cb=$("#copia"); if(cb) cb.onclick=()=>copia(cb.dataset.url);
   const ma=$("#mesArxiu"); if(ma) ma.onclick=()=>{ document.querySelectorAll(".mes-arxiu").forEach(f=>f.hidden=false); ma.remove(); };
   const ia=$("#instalaApp"); if(ia) ia.onclick=async()=>{ if(window._promptApp){ window._promptApp.prompt(); try{ await window._promptApp.userChoice; }catch(e){} window._promptApp=null; } else toast("Obre el menú del navegador i tria Instal·la l'aplicació"); };
+  const fe=$("#fEquip"); if(fe){ fe.onchange=()=>{ focusEquip=true; location.hash=fe.value; }; if(focusEquip){ focusEquip=false; fe.focus({preventScroll:true}); } }
+  lligaHero(); compte();
   lligaEditor();
   document.querySelectorAll(".nav a").forEach(a=>{ const t=a.getAttribute("href").slice(2); if(t ? (path==="/"+t || path.startsWith("/"+t.replace(/s$/,""))) : path==="/") a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(!(path.startsWith("/partits") && qs)) window.scrollTo(0,0);
@@ -1203,11 +1335,7 @@ function copia(u){ (navigator.clipboard?navigator.clipboard.writeText(u):Promise
 let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
 
 pintaMenus(); pintaPeu();
-setInterval(()=>{ const c=document.querySelector("[data-compte]"); if(!c) return;
-  let r=Math.max(0,Math.floor((new Date(c.dataset.compte)-new Date())/1000));
-  const v={dies:Math.floor(r/86400),hores:Math.floor(r%86400/3600),minuts:Math.floor(r%3600/60),segons:r%60};
-  c.querySelectorAll("[data-u]").forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(b.dataset.u==="dies"?1:2,"0"));
-  if(r===0){ c.querySelector(".ce-temps").hidden=true; c.querySelector(".ce-ara").hidden=false; } },1000);
+setInterval(compte,1000);
 window.addEventListener("hashchange",ruta); ruta();
 })();
 </script>

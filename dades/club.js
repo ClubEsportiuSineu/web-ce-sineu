@@ -70,15 +70,14 @@ window.DADES = {
   noticies: [
     { slug:"dia-historic-menorca", tipus:"Afició", data:"2026-12-19",
       titular:"Un dia històric: els dos primers equips, a Menorca",
-      entradeta:"El femení i el primer equip masculí juguen avui a Menorca. Viatgen junts en el mateix avió i amb molta afició darrere.",
+      entradeta:"El femení i el primer equip masculí varen jugar el mateix dia a Menorca. Hi varen viatjar junts, en el mateix avió i amb molta afició darrere.",
       foto:"img/noticies/menorca-avio-2026.jpg", cartell:"img/cartells/menorca-19-desembre-2026.jpg",
       cos:[
-        "Avui, dissabte 19 de desembre, vivim un dia històric. Els dos primers equips del club juguen a Menorca el mateix dia, i ho fan junts: el femení i el primer equip masculí viatgen en el mateix avió.",
-        "I no hi van tots sols. Molta afició del Sineu ha fet la travessia per acompanyar-los i animar-los a les dues grades.",
-        "11.30 h · Femení Autonòmica · CD Menorca – CE Sineu, a l'Estadi Maonès de Maó.",
-        "15.30 h · Tercera Federació · CE Mercadal – CE Sineu, al Camp Municipal Sant Martí d'es Mercadal.",
-        "A es Mercadal hi haurà «porteria solidària», on podreu col·laborar amb alguna donació. I just després del partit, un poc de «tardeo».",
-        "Visca el Sineu!"
+        "Dissabte 19 de desembre vàrem viure un dia històric. Els dos primers equips del club varen jugar a Menorca el mateix dia, i ho varen fer junts: el femení i el primer equip masculí varen viatjar en el mateix avió.",
+        "I no hi varen anar tots sols. Molta afició del Sineu va fer la travessia per acompanyar-los i animar-los a les dues grades.",
+        "Femení Autonòmica · CD Menorca 1 – CE Sineu 2, a l'Estadi Maonès de Maó. El femení va tornar amb la victòria.",
+        "Tercera Federació · CE Mercadal 3 – CE Sineu 0, al Camp Municipal Sant Martí d'es Mercadal.",
+        "Gràcies a tots els qui ens hi vàreu acompanyar. Visca el Sineu!"
       ] },
     { slug:"memorial-bernat-brunet-2026", tipus:"Activitat", data:"2026-12-16",
       titular:"El VI Memorial Bernat Brunet, dia 24 a Son Magí",
