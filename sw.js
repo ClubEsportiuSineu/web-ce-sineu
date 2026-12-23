@@ -1,7 +1,7 @@
 // Service worker del CE Sineu: permet instal·lar la web com a app i obrir-la sense connexió.
 // Pàgina i dades: primer xarxa (sempre els resultats més nous), si no n'hi ha, la còpia guardada.
 // Imatges i tipografies: primer la còpia guardada (no canvien).
-const VERSIO = "ces-v2";
+const VERSIO = "ces-v3";
 const BASE = [
   "./", "index.html", "manifest.webmanifest", "img/escut.png",
   "dades/club.js", "dades/plantilles.js", "dades/partits-ffib.js", "dades/detalls-ffib.js",
